@@ -7,7 +7,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 
-VERSION="${1:-1.4.0}"
+VERSION="${1:-1.5.0}"
 ARCH="${2:-arm64}" # arm64 or x64
 RID="osx-${ARCH}"
 
