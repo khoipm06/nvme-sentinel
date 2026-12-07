@@ -49,6 +49,11 @@ fi
 # 4. Copy LaunchAgent template for background service
 cp "$SCRIPT_DIR/com.khoipm.nvme-sentinel.plist" "$APP_DIR/Contents/Resources/"
 
+# Apple Silicon only runs signed code; an ad-hoc signature satisfies that for locally launched apps.
+if command -v codesign >/dev/null 2>&1; then
+    codesign --force --deep --sign - "$APP_DIR"
+fi
+
 echo "Creating .dmg image..."
 DMG_STAGE="$STAGE_DIR/dmg_content"
 mkdir -p "$DMG_STAGE"

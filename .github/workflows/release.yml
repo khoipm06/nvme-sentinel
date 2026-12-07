@@ -51,10 +51,10 @@ jobs:
 
       - name: Build Cross-Platform Bundles
         env:
-          GITHUB_REF_NAME: ${{ github.ref_name || inputs.tag }}
+          GITHUB_REF_NAME: ${{ inputs.tag || github.ref_name }}
         run: |
           chmod +x scripts/publish-crossplatform.sh
-          ./scripts/publish-crossplatform.sh "${{ github.ref_name || inputs.tag }}"
+          ./scripts/publish-crossplatform.sh "${{ inputs.tag || github.ref_name }}"
 
       - name: Verify Generated Packages
         run: |
@@ -64,8 +64,8 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          name: NVMe Sentinel ${{ github.ref_name || inputs.tag }}
-          tag_name: ${{ github.ref_name || inputs.tag }}
+          name: NVMe Sentinel ${{ inputs.tag || github.ref_name }}
+          tag_name: ${{ inputs.tag || github.ref_name }}
           files: |
             dist/nvme-sentinel-*.tar.gz
             dist/nvme-sentinel-*.zip
@@ -77,3 +77,113 @@ jobs:
           generate_release_notes: true
           draft: false
           prerelease: false
+
+  macos-disk-images:
+    name: Build macOS Disk Images
+    needs: build-and-release
+    runs-on: macos-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build Disk Images
+        run: |
+          VERSION="${TAG#v}"
+
+          ICONSET="$RUNNER_TEMP/nvme-sentinel.iconset"
+          mkdir -p "$ICONSET"
+          for size in 16 32 128 256 512; do
+            cp "assets/icons/nvme-sentinel-$size.png" "$ICONSET/icon_${size}x${size}.png"
+          done
+          cp assets/icons/nvme-sentinel-32.png  "$ICONSET/icon_16x16@2x.png"
+          cp assets/icons/nvme-sentinel-64.png  "$ICONSET/icon_32x32@2x.png"
+          cp assets/icons/nvme-sentinel-256.png "$ICONSET/icon_128x128@2x.png"
+          cp assets/icons/nvme-sentinel-512.png "$ICONSET/icon_256x256@2x.png"
+          iconutil -c icns "$ICONSET" -o assets/icons/nvme-sentinel.icns
+
+          for ARCH in arm64 x64; do
+            RID="osx-$ARCH"
+            for PROJECT in Daemon App; do
+              dotnet publish "src/NvmeSentinel.$PROJECT/NvmeSentinel.$PROJECT.csproj" \
+                -c Release -r "$RID" --self-contained true \
+                -p:PublishSingleFile=true \
+                -p:EnableCompressionInSingleFile=true \
+                -p:IncludeNativeLibrariesForSelfExtract=true \
+                -o "publish/$RID"
+            done
+            rm -f "publish/$RID"/*.pdb
+            bash packaging/macos/build-dmg.sh "$VERSION" "$ARCH"
+          done
+
+          ls -lh dist/
+          gh release upload "$TAG" dist/*.dmg --clobber
+
+  windows-installer:
+    name: Build Windows Installer
+    needs: build-and-release
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish Standalone Binaries
+        run: |
+          for PROJECT in Daemon App; do
+            dotnet publish "src/NvmeSentinel.$PROJECT/NvmeSentinel.$PROJECT.csproj" \
+              -c Release -r win-x64 --self-contained true \
+              -p:PublishSingleFile=true \
+              -p:EnableCompressionInSingleFile=true \
+              -p:IncludeNativeLibrariesForSelfExtract=true \
+              -o publish/win-x64
+          done
+          rm -f publish/win-x64/*.pdb
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build Installer
+        run: |
+          VERSION="${TAG#v}"
+          grep -q "#define MyAppVersion \"$VERSION\"" packaging/windows/setup.iss || {
+            echo "setup.iss version does not match tag $TAG"; exit 1; }
+          cd packaging/windows
+          "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" setup.iss
+          cd ../..
+          ls -lh dist/
+          gh release upload "$TAG" "dist/nvme-sentinel-v$VERSION-win-x64-setup.exe" --clobber
+
+  checksums:
+    name: Refresh Release Checksums
+    needs: [macos-disk-images, windows-installer]
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Regenerate SHA256SUMS.txt
+        run: |
+          mkdir release-assets && cd release-assets
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*'
+          rm -f SHA256SUMS.txt
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release upload "$TAG" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --clobber
