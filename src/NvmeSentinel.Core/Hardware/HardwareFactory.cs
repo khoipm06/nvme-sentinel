@@ -9,17 +9,12 @@ public static class HardwareFactory
 {
     public static INvmeProvider CreateNvmeProvider()
     {
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-        {
-            return new WindowsNvmeProvider();
-        }
+        INvmeProvider platform =
+            RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? new WindowsNvmeProvider() :
+            RuntimeInformation.IsOSPlatform(OSPlatform.OSX) ? new MacOsNvmeProvider() :
+            new LinuxNvmeProvider();
 
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
-        {
-            return new MacOsNvmeProvider();
-        }
-
-        return new LinuxNvmeProvider();
+        return new MultiProtocolProvider(platform);
     }
 
     public static IProcessIoTracker CreateProcessTracker()

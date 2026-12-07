@@ -11,7 +11,7 @@
     <AssemblyVersion>1.4.0.0</AssemblyVersion>
     <FileVersion>1.4.0.0</FileVersion>
     <Product>NVMe Sentinel</Product>
-    <Description>Native hardware monitoring and endurance tracking for NVMe SSDs</Description>
+    <Description>Native hardware monitoring and endurance tracking for NVMe and SATA drives</Description>
     <ApplicationIcon>Assets/nvme-sentinel.ico</ApplicationIcon>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>

@@ -1,0 +1,1081 @@
+{
+ "json_format_version": [
+  1,
+  0
+ ],
+ "smartctl": {
+  "version": [
+   7,
+   5
+  ],
+  "pre_release": false,
+  "drive_database_version": {
+   "string": "7.5/6293"
+  },
+  "messages": [
+   {
+    "string": "Warning: This result is based on an Attribute check.",
+    "severity": "warning"
+   }
+  ],
+  "exit_status": 64
+ },
+ "local_time": {
+  "time_t": 0,
+  "asctime": "Thu Jan  1 00:00:00 1970 UTC"
+ },
+ "device": {
+  "name": "/dev/sdb",
+  "info_name": "/dev/sdb [SAT]",
+  "type": "sat",
+  "protocol": "ATA"
+ },
+ "model_name": "P4-120",
+ "serial_number": "SERIAL0000001",
+ "wwn": {
+  "naa": 5,
+  "oui": 0,
+  "id": 0
+ },
+ "firmware_version": "SN07542",
+ "user_capacity": {
+  "blocks": 234441648,
+  "bytes": 120034123776
+ },
+ "logical_block_size": 512,
+ "physical_block_size": 512,
+ "rotation_rate": 0,
+ "form_factor": {
+  "ata_value": 3,
+  "name": "2.5 inches"
+ },
+ "trim": {
+  "supported": true,
+  "deterministic": true,
+  "zeroed": true
+ },
+ "in_smartctl_database": false,
+ "ata_version": {
+  "string": "ACS-2 (minor revision not indicated)",
+  "major_value": 1016,
+  "minor_value": 0
+ },
+ "sata_version": {
+  "string": "SATA 3.2",
+  "value": 255
+ },
+ "interface_speed": {
+  "max": {
+   "sata_value": 14,
+   "string": "6.0 Gb/s",
+   "units_per_second": 60,
+   "bits_per_unit": 100000000
+  },
+  "current": {
+   "sata_value": 3,
+   "string": "6.0 Gb/s",
+   "units_per_second": 60,
+   "bits_per_unit": 100000000
+  }
+ },
+ "smart_support": {
+  "available": true,
+  "enabled": true
+ },
+ "smart_status": {
+  "passed": true
+ },
+ "ata_smart_data": {
+  "offline_data_collection": {
+   "status": {
+    "value": 0,
+    "string": "was never started"
+   },
+   "completion_seconds": 33
+  },
+  "self_test": {
+   "status": {
+    "value": 0,
+    "string": "completed without error",
+    "passed": true
+   },
+   "polling_minutes": {
+    "short": 2,
+    "extended": 2,
+    "conveyance": 2
+   }
+  },
+  "capabilities": {
+   "values": [
+    123,
+    3
+   ],
+   "exec_offline_immediate_supported": true,
+   "offline_is_aborted_upon_new_cmd": false,
+   "offline_surface_scan_supported": true,
+   "self_tests_supported": true,
+   "conveyance_self_test_supported": true,
+   "selective_self_test_supported": true,
+   "attribute_autosave_enabled": true,
+   "error_logging_supported": true,
+   "gp_logging_supported": true
+  }
+ },
+ "ata_sct_capabilities": {
+  "value": 49,
+  "error_recovery_control_supported": false,
+  "feature_control_supported": true,
+  "data_table_supported": true
+ },
+ "ata_smart_attributes": {
+  "revision": 20,
+  "table": [
+   {
+    "id": 9,
+    "name": "Power_On_Hours",
+    "value": 100,
+    "worst": 100,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 18,
+     "string": "-O--C- ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": false
+    },
+    "raw": {
+     "value": 7991,
+     "string": "7991"
+    }
+   },
+   {
+    "id": 12,
+    "name": "Power_Cycle_Count",
+    "value": 100,
+    "worst": 100,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 18,
+     "string": "-O--C- ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": false
+    },
+    "raw": {
+     "value": 6422,
+     "string": "6422"
+    }
+   },
+   {
+    "id": 167,
+    "name": "Unknown_Attribute",
+    "value": 100,
+    "worst": 100,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 34,
+     "string": "-O---K ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": false,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 0,
+     "string": "0"
+    }
+   },
+   {
+    "id": 168,
+    "name": "Unknown_Attribute",
+    "value": 100,
+    "worst": 100,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 18,
+     "string": "-O--C- ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": false
+    },
+    "raw": {
+     "value": 106,
+     "string": "106"
+    }
+   },
+   {
+    "id": 171,
+    "name": "Unknown_Attribute",
+    "value": 0,
+    "worst": 0,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 50,
+     "string": "-O--CK ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 0,
+     "string": "0"
+    }
+   },
+   {
+    "id": 172,
+    "name": "Unknown_Attribute",
+    "value": 0,
+    "worst": 0,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 50,
+     "string": "-O--CK ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 0,
+     "string": "0"
+    }
+   },
+   {
+    "id": 173,
+    "name": "Unknown_Attribute",
+    "value": 200,
+    "worst": 200,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 18,
+     "string": "-O--C- ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": false
+    },
+    "raw": {
+     "value": 1700842570196,
+     "string": "1700842570196"
+    }
+   },
+   {
+    "id": 175,
+    "name": "Program_Fail_Count_Chip",
+    "value": 100,
+    "worst": 100,
+    "thresh": 10,
+    "when_failed": "",
+    "flags": {
+     "value": 34,
+     "string": "-O---K ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": false,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 0,
+     "string": "0"
+    }
+   },
+   {
+    "id": 180,
+    "name": "Unused_Rsvd_Blk_Cnt_Tot",
+    "value": 100,
+    "worst": 100,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 51,
+     "string": "PO--CK ",
+     "prefailure": true,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 101,
+     "string": "101"
+    }
+   },
+   {
+    "id": 187,
+    "name": "Reported_Uncorrect",
+    "value": 100,
+    "worst": 0,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 50,
+     "string": "-O--CK ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 0,
+     "string": "0"
+    }
+   },
+   {
+    "id": 192,
+    "name": "Power-Off_Retract_Count",
+    "value": 100,
+    "worst": 100,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 18,
+     "string": "-O--C- ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": false
+    },
+    "raw": {
+     "value": 3946,
+     "string": "3946"
+    }
+   },
+   {
+    "id": 194,
+    "name": "Temperature_Celsius",
+    "value": 34,
+    "worst": 34,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 34,
+     "string": "-O---K ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": false,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 167505231906,
+     "string": "34 (Min/Max 23/39)"
+    }
+   },
+   {
+    "id": 206,
+    "name": "Unknown_SSD_Attribute",
+    "value": 200,
+    "worst": 200,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 50,
+     "string": "-O--CK ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 396,
+     "string": "396"
+    }
+   },
+   {
+    "id": 207,
+    "name": "Unknown_SSD_Attribute",
+    "value": 200,
+    "worst": 200,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 50,
+     "string": "-O--CK ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 542,
+     "string": "542"
+    }
+   },
+   {
+    "id": 208,
+    "name": "Unknown_SSD_Attribute",
+    "value": 200,
+    "worst": 200,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 50,
+     "string": "-O--CK ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 468,
+     "string": "468"
+    }
+   },
+   {
+    "id": 209,
+    "name": "Unknown_SSD_Attribute",
+    "value": 200,
+    "worst": 200,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 50,
+     "string": "-O--CK ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 0,
+     "string": "0"
+    }
+   },
+   {
+    "id": 210,
+    "name": "Unknown_Attribute",
+    "value": 200,
+    "worst": 200,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 50,
+     "string": "-O--CK ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 2257,
+     "string": "2257"
+    }
+   },
+   {
+    "id": 211,
+    "name": "Unknown_Attribute",
+    "value": 200,
+    "worst": 200,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 50,
+     "string": "-O--CK ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 1726,
+     "string": "1726"
+    }
+   },
+   {
+    "id": 231,
+    "name": "Unknown_SSD_Attribute",
+    "value": 91,
+    "worst": 91,
+    "thresh": 5,
+    "when_failed": "",
+    "flags": {
+     "value": 35,
+     "string": "PO---K ",
+     "prefailure": true,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": false,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 9,
+     "string": "9"
+    }
+   },
+   {
+    "id": 241,
+    "name": "Total_LBAs_Written",
+    "value": 100,
+    "worst": 100,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 50,
+     "string": "-O--CK ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 14892,
+     "string": "14892"
+    }
+   },
+   {
+    "id": 242,
+    "name": "Total_LBAs_Read",
+    "value": 100,
+    "worst": 100,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 50,
+     "string": "-O--CK ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 21926,
+     "string": "21926"
+    }
+   },
+   {
+    "id": 243,
+    "name": "Unknown_Attribute",
+    "value": 50,
+    "worst": 50,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 50,
+     "string": "-O--CK ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 0,
+     "string": "0"
+    }
+   },
+   {
+    "id": 245,
+    "name": "Unknown_Attribute",
+    "value": 100,
+    "worst": 100,
+    "thresh": 0,
+    "when_failed": "",
+    "flags": {
+     "value": 50,
+     "string": "-O--CK ",
+     "prefailure": false,
+     "updated_online": true,
+     "performance": false,
+     "error_rate": false,
+     "event_count": true,
+     "auto_keep": true
+    },
+    "raw": {
+     "value": 37,
+     "string": "37"
+    }
+   }
+  ]
+ },
+ "power_on_time": {
+  "hours": 7991
+ },
+ "power_cycle_count": 6422,
+ "temperature": {
+  "current": 34
+ },
+ "ata_smart_error_log": {
+  "summary": {
+   "revision": 1,
+   "count": 6,
+   "logged_count": 5,
+   "table": [
+    {
+     "error_number": 6,
+     "lifetime_hours": 7530,
+     "completion_registers": {
+      "error": 132,
+      "status": 65,
+      "count": 0,
+      "lba": 16336768,
+      "device": 64
+     },
+     "previous_commands": [
+      {
+       "registers": {
+        "command": 236,
+        "features": 0,
+        "count": 1,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 32700,
+       "command_name": "IDENTIFY DEVICE"
+      },
+      {
+       "registers": {
+        "command": 239,
+        "features": 3,
+        "count": 70,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 32200,
+       "command_name": "SET FEATURES [Set transfer mode]"
+      },
+      {
+       "registers": {
+        "command": 239,
+        "features": 2,
+        "count": 0,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 32200,
+       "command_name": "SET FEATURES [Enable write cache]"
+      },
+      {
+       "registers": {
+        "command": 239,
+        "features": 144,
+        "count": 6,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 32200,
+       "command_name": "SET FEATURES [Disable SATA feature]"
+      },
+      {
+       "registers": {
+        "command": 225,
+        "features": 0,
+        "count": 2,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 32200,
+       "command_name": "IDLE IMMEDIATE"
+      }
+     ]
+    },
+    {
+     "error_number": 5,
+     "lifetime_hours": 7530,
+     "completion_registers": {
+      "error": 132,
+      "status": 65,
+      "count": 24,
+      "lba": 5569568,
+      "device": 64
+     },
+     "previous_commands": [
+      {
+       "registers": {
+        "command": 236,
+        "features": 0,
+        "count": 1,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 11400,
+       "command_name": "IDENTIFY DEVICE"
+      },
+      {
+       "registers": {
+        "command": 236,
+        "features": 0,
+        "count": 1,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 8000,
+       "command_name": "IDENTIFY DEVICE"
+      },
+      {
+       "registers": {
+        "command": 239,
+        "features": 3,
+        "count": 70,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 7500,
+       "command_name": "SET FEATURES [Set transfer mode]"
+      },
+      {
+       "registers": {
+        "command": 239,
+        "features": 2,
+        "count": 0,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 7500,
+       "command_name": "SET FEATURES [Enable write cache]"
+      },
+      {
+       "registers": {
+        "command": 239,
+        "features": 144,
+        "count": 6,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 7500,
+       "command_name": "SET FEATURES [Disable SATA feature]"
+      }
+     ]
+    },
+    {
+     "error_number": 4,
+     "lifetime_hours": 7199,
+     "completion_registers": {
+      "error": 132,
+      "status": 65,
+      "count": 104,
+      "lba": 13214464,
+      "device": 64
+     },
+     "error_description": "Error: ABRT",
+     "previous_commands": [
+      {
+       "registers": {
+        "command": 239,
+        "features": 2,
+        "count": 0,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 400,
+       "command_name": "SET FEATURES [Enable write cache]"
+      },
+      {
+       "registers": {
+        "command": 239,
+        "features": 2,
+        "count": 0,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 300,
+       "command_name": "SET FEATURES [Enable write cache]"
+      },
+      {
+       "registers": {
+        "command": 236,
+        "features": 0,
+        "count": 90,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 300,
+       "command_name": "IDENTIFY DEVICE"
+      },
+      {
+       "registers": {
+        "command": 239,
+        "features": 3,
+        "count": 70,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 300,
+       "command_name": "SET FEATURES [Set transfer mode]"
+      },
+      {
+       "registers": {
+        "command": 239,
+        "features": 2,
+        "count": 0,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 300,
+       "command_name": "SET FEATURES [Enable write cache]"
+      }
+     ]
+    },
+    {
+     "error_number": 3,
+     "lifetime_hours": 7078,
+     "completion_registers": {
+      "error": 132,
+      "status": 65,
+      "count": 32,
+      "lba": 4971112,
+      "device": 64
+     },
+     "error_description": "Error: ABRT",
+     "previous_commands": [
+      {
+       "registers": {
+        "command": 239,
+        "features": 3,
+        "count": 70,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 446900,
+       "command_name": "SET FEATURES [Set transfer mode]"
+      },
+      {
+       "registers": {
+        "command": 239,
+        "features": 2,
+        "count": 0,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 446900,
+       "command_name": "SET FEATURES [Enable write cache]"
+      },
+      {
+       "registers": {
+        "command": 239,
+        "features": 144,
+        "count": 6,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 446900,
+       "command_name": "SET FEATURES [Disable SATA feature]"
+      },
+      {
+       "registers": {
+        "command": 225,
+        "features": 0,
+        "count": 2,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 446900,
+       "command_name": "IDLE IMMEDIATE"
+      },
+      {
+       "registers": {
+        "command": 236,
+        "features": 0,
+        "count": 1,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 446900,
+       "command_name": "IDENTIFY DEVICE"
+      }
+     ]
+    },
+    {
+     "error_number": 2,
+     "lifetime_hours": 7077,
+     "completion_registers": {
+      "error": 132,
+      "status": 65,
+      "count": 32,
+      "lba": 6679744,
+      "device": 64
+     },
+     "error_description": "Error: ABRT",
+     "previous_commands": [
+      {
+       "registers": {
+        "command": 239,
+        "features": 3,
+        "count": 70,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 223500,
+       "command_name": "SET FEATURES [Set transfer mode]"
+      },
+      {
+       "registers": {
+        "command": 239,
+        "features": 2,
+        "count": 0,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 223500,
+       "command_name": "SET FEATURES [Enable write cache]"
+      },
+      {
+       "registers": {
+        "command": 239,
+        "features": 144,
+        "count": 6,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 223500,
+       "command_name": "SET FEATURES [Disable SATA feature]"
+      },
+      {
+       "registers": {
+        "command": 225,
+        "features": 0,
+        "count": 2,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 223500,
+       "command_name": "IDLE IMMEDIATE"
+      },
+      {
+       "registers": {
+        "command": 236,
+        "features": 0,
+        "count": 1,
+        "lba": 0,
+        "device": 0,
+        "device_control": 128
+       },
+       "powerup_milliseconds": 223500,
+       "command_name": "IDENTIFY DEVICE"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "ata_smart_self_test_log": {
+  "standard": {
+   "revision": 1,
+   "count": 0
+  }
+ },
+ "ata_smart_selective_self_test_log": {
+  "revision": 1,
+  "table": [
+   {
+    "lba_min": 0,
+    "lba_max": 0,
+    "status": {
+     "value": 0,
+     "string": "Not_testing"
+    }
+   },
+   {
+    "lba_min": 0,
+    "lba_max": 0,
+    "status": {
+     "value": 0,
+     "string": "Not_testing"
+    }
+   },
+   {
+    "lba_min": 0,
+    "lba_max": 0,
+    "status": {
+     "value": 0,
+     "string": "Not_testing"
+    }
+   },
+   {
+    "lba_min": 0,
+    "lba_max": 0,
+    "status": {
+     "value": 0,
+     "string": "Not_testing"
+    }
+   },
+   {
+    "lba_min": 0,
+    "lba_max": 0,
+    "status": {
+     "value": 0,
+     "string": "Not_testing"
+    }
+   }
+  ],
+  "flags": {
+   "value": 0,
+   "remainder_scan_enabled": false
+  },
+  "power_up_scan_resume_minutes": 0
+ }
+}

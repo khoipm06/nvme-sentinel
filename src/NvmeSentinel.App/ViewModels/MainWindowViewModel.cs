@@ -183,6 +183,11 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
 
     // SMART & Self-Test
     [ObservableProperty] private string _selfTestStatusText = "Self-test idle · Last passed";
+    [ObservableProperty] private string _smartTableTitle = "NVMe health information log (Page 02h)";
+    [ObservableProperty] private string _smartTableCountText = "15 controller registers";
+    [ObservableProperty] private string _smartTableIdHeader = "Byte";
+    [ObservableProperty] private string _smartAccessNote = string.Empty;
+    [ObservableProperty] private bool _hasSmartAccessNote;
     [ObservableProperty] private bool _isSelfTestRunning;
     [ObservableProperty] private double _selfTestProgress;
 
@@ -732,10 +737,10 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
         {
             DriveModel = dev.Model;
             CapacityFormatted = ByteFormatter.FormatBytes(dev.CapacityBytes, 2);
-            DriveHeaderMeta = $"{dev.Model}  ·  {dev.PcieSummary}  ·  {CapacityFormatted}";
-            ControllerSpecText = $"{dev.DevicePath} · {dev.PcieSummary}";
+            DriveHeaderMeta = $"{dev.Model}  ·  {dev.LinkSummary}  ·  {CapacityFormatted}";
+            ControllerSpecText = $"{dev.DevicePath} · {dev.LinkSummary}";
             SerialAndFirmwareText = $"{dev.SerialNumber} · FW {dev.FirmwareRevision}";
-            PcieBadgeText = dev.PcieSummary;
+            PcieBadgeText = dev.LinkSummary;
             PowerStateText = dev.PowerState;
 
             dash.LatestSmart.TryGetValue(dev.DeviceId, out var smart);
@@ -751,17 +756,28 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
                 HealthSummaryLine = $"{forecast.HardwarePercentUsed}% wear · {smart?.AvailableSpare ?? 100}% spare";
 
                 CurrentTbwFormatted = ByteFormatter.FormatBytes(forecast.CurrentTbwBytes, 3);
-                RatedTbwFormatted = $"{ByteFormatter.FormatBytes(forecast.RatedTbwBytes, 0)}";
+                bool hasRating = forecast.RatedTbwBytes > 0;
+                RatedTbwFormatted = hasRating ? $"{ByteFormatter.FormatBytes(forecast.RatedTbwBytes, 0)}" : "n/a";
                 TbwProgressPercent = Math.Clamp(forecast.TbwUsedPercentage, 0, 100);
                 RatedTbwSourceText = forecast.RatedTbwSource;
                 long todayW = live?.TodayBytesWritten ?? 0;
-                TbwRawBytesTooltip = $"Total written: {forecast.CurrentTbwBytes:N0} bytes ({forecast.CurrentTbwBytes / 512_000L:N0} NVMe data units)\nToday: {todayW:N0} bytes\nRated endurance: {forecast.RatedTbwBytes:N0} bytes ({forecast.TbwUsedPercentage:0.#}% used)";
+                var dataUnits = dev.Protocol == DriveProtocol.Nvme ? $" ({forecast.CurrentTbwBytes / 512_000L:N0} NVMe data units)" : string.Empty;
+                var ratedLine = forecast.RatedTbwBytes > 0
+                    ? $"\nRated endurance: {forecast.RatedTbwBytes:N0} bytes ({forecast.TbwUsedPercentage:0.#}% used)"
+                    : string.Empty;
+                TbwRawBytesTooltip = $"Total written: {forecast.CurrentTbwBytes:N0} bytes{dataUnits}\nToday: {todayW:N0} bytes{ratedLine}";
 
                 BurnRateFormatted = forecast.EffectiveBurnRateBytesPerDay > 0
                     ? $"{ByteFormatter.FormatBytes((long)forecast.EffectiveBurnRateBytesPerDay, 1)}/day"
                     : "< 1 MB/day";
 
-                if (forecast.EstimatedDaysRemaining is { } days)
+                if (!hasRating)
+                {
+                    RemainingLifeFormatted = "n/a";
+                    ExhaustionDateFormatted = "—";
+                    EnduranceSublineText = $"{BurnRateFormatted} · No endurance rating";
+                }
+                else if (forecast.EstimatedDaysRemaining is { } days)
                 {
                     RemainingLifeFormatted = days >= 365
                         ? $"{(days / 365.25):0.#} yrs"
@@ -776,7 +792,9 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
                     EnduranceSublineText = $"{BurnRateFormatted} · Nominal wear";
                 }
 
-                TbwSublineText = $"+{ByteFormatter.FormatBytes(todayW, 1)} today · of {ByteFormatter.FormatBytes(forecast.RatedTbwBytes, 0)}";
+                TbwSublineText = hasRating
+                    ? $"+{ByteFormatter.FormatBytes(todayW, 1)} today · of {ByteFormatter.FormatBytes(forecast.RatedTbwBytes, 0)}"
+                    : $"+{ByteFormatter.FormatBytes(todayW, 1)} today";
             }
 
             if (smart is not null)
@@ -801,6 +819,15 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
                     ? $"Self-test running · {100 - smart.SelfTestPercentRemaining}% complete"
                     : $"Self-test idle · Last status: {smart.SelfTestStatus}";
             }
+            else
+            {
+                SmartAttributes.Clear();
+                SmartTableTitle = dev.Protocol == DriveProtocol.Ata ? "ATA SMART attributes" : "NVMe health information log (Page 02h)";
+                SmartTableCountText = "No data";
+            }
+
+            SmartAccessNote = dev.SmartAccessNote;
+            HasSmartAccessNote = !string.IsNullOrWhiteSpace(dev.SmartAccessNote);
 
             if (live is not null)
             {
@@ -986,6 +1013,26 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
                 Description = desc
             });
         }
+
+        if (s.AtaAttributes.Count > 0)
+        {
+            SmartTableTitle = "ATA SMART attributes";
+            SmartTableCountText = $"{s.AtaAttributes.Count} attributes";
+            SmartTableIdHeader = "ID";
+            foreach (var a in s.AtaAttributes)
+            {
+                AddRow($"{a.Id:X2}", string.IsNullOrWhiteSpace(a.Name) ? $"Attribute {a.Id}" : a.Name.Replace('_', ' '),
+                    a.Value.ToString(CultureInfo.InvariantCulture), a.RawText.Length > 0 ? a.RawText : a.Raw.ToString(CultureInfo.InvariantCulture),
+                    a.IsFailing ? "Failing" : "Normal", a.IsFailing,
+                    a.Threshold > 0 ? $"Worst {a.Worst} · threshold {a.Threshold}" : $"Worst {a.Worst}");
+            }
+
+            return;
+        }
+
+        SmartTableTitle = "NVMe health information log (Page 02h)";
+        SmartTableCountText = "15 controller registers";
+        SmartTableIdHeader = "Byte";
 
         AddRow("01", "Critical warning", $"0x{s.CriticalWarningFlags:X2}", s.CriticalWarningFlags.ToString(),
             s.CriticalWarningFlags == 0 ? "Normal" : "Critical", s.CriticalWarningFlags != 0,

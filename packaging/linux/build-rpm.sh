@@ -67,13 +67,13 @@ cat << EOF > "$RPM_TOP/SPECS/nvme-sentinel.spec"
 Name:           nvme-sentinel
 Version:        ${VERSION}
 Release:        ${RELEASE}%{?dist}
-Summary:        NVMe SSD health, endurance (TBW), and process write-attribution monitor
+Summary:        NVMe and SATA drive health, endurance (TBW), and process write-attribution monitor
 License:        MIT
 URL:            https://github.com/khoipm06/nvme-sentinel
 AutoReqProv:    no
 
 %description
-A native cross-platform NVMe SSD monitoring suite that tracks historical
+A native cross-platform NVMe and SATA drive monitoring suite that tracks historical
 wear, thermal behavior, and attributes disk writes to specific running processes.
 
 %files

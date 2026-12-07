@@ -17,6 +17,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="Fixtures\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\NvmeSentinel.Core\NvmeSentinel.Core.csproj" />
     <ProjectReference Include="..\..\src\NvmeSentinel.Daemon\NvmeSentinel.Daemon.csproj" />
   </ItemGroup>

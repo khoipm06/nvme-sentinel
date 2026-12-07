@@ -2,7 +2,7 @@
 Type=Application
 Name=NVMe Sentinel
 GenericName=NVMe Health & Endurance Monitor
-Comment=Native hardware monitoring and endurance tracking for NVMe SSDs
+Comment=Native hardware monitoring and endurance tracking for NVMe and SATA drives
 Exec=nvme-sentinel
 Icon=nvme-sentinel
 Terminal=false

@@ -184,7 +184,7 @@ public static class SmartctlFallbackParser
         {
             var psi = new ProcessStartInfo
             {
-                FileName = "smartctl",
+                FileName = Ata.SmartctlLocator.Executable,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
                 UseShellExecute = false,

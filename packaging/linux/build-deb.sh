@@ -68,7 +68,7 @@ Section: utils
 Priority: optional
 Architecture: amd64
 Maintainer: Khoi Pham <khoipm06@github.com>
-Description: High-precision NVMe SSD health & wear monitoring suite
+Description: High-precision NVMe and SATA drive health & wear monitoring suite
  Real-time hardware telemetry, per-process write attribution, and lifespan
  forecasting for modern NVMe solid-state storage.
 EOF

@@ -1,7 +1,25 @@
 namespace NvmeSentinel.Core.Models;
 
+public enum DriveProtocol
+{
+    Nvme = 0,
+    Ata = 1
+}
+
+public enum DriveMedia
+{
+    Unknown = 0,
+    SolidState = 1,
+    Rotational = 2
+}
+
 public sealed class NvmeDeviceInfo
 {
+    public DriveProtocol Protocol { get; set; } = DriveProtocol.Nvme;
+    public DriveMedia Media { get; set; } = DriveMedia.SolidState;
+    public string Transport { get; set; } = string.Empty;
+    public string SmartAccessNote { get; set; } = string.Empty;
+
     public string DeviceId { get; set; } = string.Empty;
     public string ControllerName { get; set; } = string.Empty;
     public string BlockDeviceName { get; set; } = string.Empty;
@@ -17,6 +35,25 @@ public sealed class NvmeDeviceInfo
     public int PcieMaxLinkWidth { get; set; }
     public string PowerState { get; set; } = "Active";
     public string BackendSource { get; set; } = string.Empty;
+
+    public string LinkSummary
+    {
+        get
+        {
+            if (Protocol != DriveProtocol.Ata)
+            {
+                return PcieSummary;
+            }
+
+            var media = Media switch
+            {
+                DriveMedia.SolidState => "SSD",
+                DriveMedia.Rotational => "HDD",
+                _ => "drive"
+            };
+            return string.IsNullOrWhiteSpace(Transport) ? $"ATA {media}" : $"{Transport} {media}";
+        }
+    }
 
     public string PcieSummary
     {
@@ -81,8 +118,21 @@ public sealed class SensorReading
     public double Celsius { get; set; }
 }
 
+public sealed class AtaSmartAttribute
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public int Value { get; set; }
+    public int Worst { get; set; }
+    public int Threshold { get; set; }
+    public long Raw { get; set; }
+    public string RawText { get; set; } = string.Empty;
+    public bool IsFailing => Threshold > 0 && Value > 0 && Value <= Threshold;
+}
+
 public sealed class SmartSnapshot
 {
+    public List<AtaSmartAttribute> AtaAttributes { get; set; } = [];
     public DateTimeOffset TimestampUtc { get; set; } = DateTimeOffset.UtcNow;
     public string DeviceId { get; set; } = string.Empty;
     public long TotalBytesRead { get; set; }

@@ -6,7 +6,7 @@
 [![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg)](#installation)
 [![.NET](https://img.shields.io/badge/.NET-10.0-512bd4.svg)](https://dotnet.microsoft.com/)
 
-NVMe Sentinel is a lightweight, cross-platform desktop application and background service that monitors NVMe SSD health, tracks write endurance (TBW), and identifies which running processes write data to your drive over time.
+NVMe Sentinel is a lightweight, cross-platform desktop application and background service that monitors the health of NVMe and SATA drives, tracks write endurance (TBW), and identifies which running processes write data to your drive over time.
 
 Runs on **Linux**, **Windows**, and **macOS**.
 
@@ -47,6 +47,7 @@ Runs on **Linux**, **Windows**, and **macOS**.
 - **Low-wear metrics collection**: Samples disk counters, throughput, IOPS, and temperatures in RAM every second, flushing consolidated history to a local SQLite database once every 10 minutes to avoid adding SSD wear.
 - **Endurance & lifespan projections**: Tracks daily write burn rates against factory endurance ratings (TBW) to estimate remaining drive lifespan.
 - **Configurable alert profiles**: Choose an alert profile matching your workload (Office, Gaming, Workstation, or DWPD-calculated) with sustained spike detection to filter out one-off large file downloads.
+- **NVMe, SATA, and USB drives**: NVMe SSDs are read natively. SATA and USB-attached drives (SSD or HDD) are read through ATA SMART attributes, so wear, host writes, temperature, and error counters work for every drive that reports SMART. See [SATA and USB drives](#sata-and-usb-drives).
 - **Live hardware diagnostics**: Real-time read/write throughput, IOPS, PCIe generation/width verification, controller self-tests (Short and Extended), and multi-sensor thermals.
 - **In-app documentation**: Built-in Help & FAQ tab answering common questions about write amplification, OEM reboot power cuts, and wear leveling.
 
@@ -108,6 +109,21 @@ Pre-built binaries are available on the [Releases](https://github.com/khoipm06/n
 
 - **Standalone Archive (`.tar.gz`)**:
   If you prefer a terminal workflow or want to deploy headlessly, download the `.tar.gz` archive, extract it, and run `./install.sh`. This sets up the binary, registers a user `LaunchAgent` service, and links CLI commands to your path. To remove it later, run `uninstall.sh`.
+
+### SATA and USB drives
+
+Reading ATA SMART needs `smartctl` from [smartmontools](https://www.smartmontools.org/) and raw device access. Without it the drive still appears with live throughput and write history, and the SMART page explains what is missing. NVMe drives need no extra setup.
+
+- **Linux**: install `smartmontools`, add your user to the `disk` group, and grant `smartctl` raw I/O access:
+  ```bash
+  sudo usermod -aG disk "$USER"
+  sudo setcap cap_sys_rawio+ep "$(command -v smartctl)"
+  ```
+  Log out and back in afterwards. Set `NVME_SENTINEL_SMARTCTL` to use a `smartctl` at a different path.
+- **Windows**: install smartmontools and run NVMe Sentinel as administrator.
+- **macOS**: install smartmontools (`brew install smartmontools`) and run the daemon with sufficient privileges.
+
+Mechanical hard disks are monitored for throughput, temperature, and error counters. They have no flash endurance rating, so lifespan projection is shown only when you enter a rated TBW in Settings.
 
 ---
 

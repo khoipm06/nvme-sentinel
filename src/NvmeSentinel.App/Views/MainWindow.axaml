@@ -45,7 +45,7 @@
                                 <DataTemplate x:DataType="models:NvmeDeviceInfo">
                                     <StackPanel Spacing="1">
                                         <TextBlock Text="{Binding Model}" FontWeight="Medium" FontSize="13" TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="{Binding PcieSummary}" FontSize="12" Foreground="{DynamicResource MutedBrush}" />
+                                        <TextBlock Text="{Binding LinkSummary}" FontSize="12" Foreground="{DynamicResource MutedBrush}" />
                                     </StackPanel>
                                 </DataTemplate>
                             </ComboBox.ItemTemplate>
@@ -600,19 +600,23 @@
                             </Grid>
                         </Border>
 
-                        <!-- NVMe Log Page 02h Datasheet -->
+                        <Border Classes="panel" Padding="22,14" IsVisible="{Binding HasSmartAccessNote}">
+                            <TextBlock Text="{Binding SmartAccessNote}" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" />
+                        </Border>
+
+                        <!-- SMART register / attribute datasheet -->
                         <Border Classes="panel" Padding="0">
                             <StackPanel>
                                 <Border Padding="22,14" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="0,0,0,1">
                                     <Grid ColumnDefinitions="*,Auto">
-                                        <TextBlock Grid.Column="0" Text="NVMe health information log (Page 02h)" FontSize="15" FontWeight="Medium" />
-                                        <TextBlock Grid.Column="1" Text="15 controller registers" FontSize="13" Foreground="{DynamicResource MutedBrush}" />
+                                        <TextBlock Grid.Column="0" Text="{Binding SmartTableTitle}" FontSize="15" FontWeight="Medium" />
+                                        <TextBlock Grid.Column="1" Text="{Binding SmartTableCountText}" FontSize="13" Foreground="{DynamicResource MutedBrush}" />
                                     </Grid>
                                 </Border>
 
                                 <Border Padding="22,9" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="0,0,0,1">
                                     <Grid ColumnDefinitions="46,230,135,125,96,*">
-                                        <TextBlock Grid.Column="0" Text="Byte" FontSize="13" Foreground="{DynamicResource MutedBrush}" />
+                                        <TextBlock Grid.Column="0" Text="{Binding SmartTableIdHeader}" FontSize="13" Foreground="{DynamicResource MutedBrush}" />
                                         <TextBlock Grid.Column="1" Text="Register" FontSize="13" Foreground="{DynamicResource MutedBrush}" />
                                         <TextBlock Grid.Column="2" Text="Value" FontSize="13" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Right" Margin="0,0,18,0" />
                                         <TextBlock Grid.Column="3" Text="Raw" FontSize="13" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Right" Margin="0,0,18,0" />

@@ -16,6 +16,12 @@ public static class RatedTbwEstimator
             return ((long)Math.Round(customTb * OneTerabyte), "Custom User Override");
         }
 
+        // Rotational drives have no flash endurance rating; only a user override defines a projection target.
+        if (device.Media == DriveMedia.Rotational)
+        {
+            return (0, "Not applicable (rotational drive)");
+        }
+
         // Normalize common capacities (e.g., 1.024 TB -> 1.0 TB, 0.512 TB -> 0.5 TB, 2.048 TB -> 2.0 TB)
         double capacityTb = NormalizeCapacityTb(device.CapacityBytes);
 
